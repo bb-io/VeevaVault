@@ -46,15 +46,12 @@ public class VaultObjectActions(InvocationContext invocationContext) : VeevaVaul
     [Action("Create object record", Description = "Create a new object record")]
     public async Task<VaultObjectRecordResponse> CreateObjectRecord(
         [ActionParameter] VaultObjectIdentifier objectIdentifier,
-        [ActionParameter] CreateObjectRecordRequest input)
+        [ActionParameter] CreateObjectRecordRequest input,
+        [ActionParameter] ObjectFieldsRequest fieldsInput)
     {
-        var body = new object[]
-        {
-            new
-            {
-                name__v = input.Name
-            }
-        };
+        var record = fieldsInput.ToRecordBody();
+        record["name__v"] = input.Name;
+        var body = new[] { record };
 
         var request = new VeevaRequest($"vobjects/{objectIdentifier.VaultObjectName}", Method.Post).AddJsonBody(body);
         var response = await Client.ExecuteBulkWithErrorHandling<UpsertObjectRecordResponse>(request);
@@ -70,15 +67,13 @@ public class VaultObjectActions(InvocationContext invocationContext) : VeevaVaul
     public async Task<VaultObjectRecordResponse> UpdateObjectRecord(
         [ActionParameter] VaultObjectIdentifier objectIdentifier,
         [ActionParameter] VaultObjectRecordIdentifier recordIdentifier,
-        [ActionParameter] UpdateObjectRecordRequest input)
+        [ActionParameter] ObjectFieldsRequest fieldsInput)
     {
-        var body = new Dictionary<string, string>
-        {
-            { "id", recordIdentifier.VaultObjectRecordId },
-            { input.FieldName, input.FieldValue },
-        };
+        var record = fieldsInput.ToRecordBody();
+        record["id"] = recordIdentifier.VaultObjectRecordId;
+        
         string endpoint = $"vobjects/{objectIdentifier.VaultObjectName}";
-        var request = new VeevaRequest(endpoint, Method.Put).AddJsonBody(new[] { body });
+        var request = new VeevaRequest(endpoint, Method.Put).AddJsonBody(new[] { record });
         var response = await Client.ExecuteBulkWithErrorHandling<UpsertObjectRecordResponse>(request);
 
         string updatedEntityId = response.FirstOrDefault()?.Id ?? 
