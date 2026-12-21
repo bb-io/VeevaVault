@@ -6,14 +6,13 @@
         <Nullable>enable</Nullable>
         <Product>Veeva Vault [Beta]</Product>
         <Description>Veeva Vault is the proven cloud-based platform for the life sciences industry</Description>
-        <Version>1.0.2</Version>
+        <Version>1.0.3</Version>
         <PackageId>Apps.VeevaVault</PackageId>
         <AssemblyName>Apps.VeevaVault</AssemblyName>
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Blackbird.Applications.SDK.Blueprints" Version="1.0.2" />
-        <PackageReference Include="Blackbird.Applications.Sdk.Common" Version="2.17.0" />
+        <PackageReference Include="Blackbird.Applications.SDK.Blueprints" Version="1.0.5" />
         <PackageReference Include="Blackbird.Applications.SDK.Extensions.FileManagement" Version="1.1.0" />
         <PackageReference Include="Blackbird.Applications.Sdk.Utils" Version="1.1.0-rc.8709" />
     </ItemGroup>
