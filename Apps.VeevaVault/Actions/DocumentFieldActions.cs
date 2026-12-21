@@ -1,5 +1,6 @@
 using Apps.VeevaVault.Extensions;
 using Apps.VeevaVault.Models.Identifiers;
+using Apps.VeevaVault.Models.Identifiers.DocumentField;
 using Apps.VeevaVault.Models.Responses.DocumentField;
 using Blackbird.Applications.Sdk.Common;
 using Blackbird.Applications.Sdk.Common.Actions;

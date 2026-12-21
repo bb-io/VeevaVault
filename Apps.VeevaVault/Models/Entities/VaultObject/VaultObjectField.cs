@@ -12,4 +12,12 @@ public class VaultObjectField
 
     [JsonProperty("editable")]
     public bool IsEditable { get; set; }
+    
+    [JsonProperty("type")]
+    public string Type { get; set; } = string.Empty;
+
+    [JsonProperty("status")]
+    public List<string> Status { get; set; } = [];
+
+    public bool IsActive => Status.Count == 0 || Status.Contains("active__v");
 }

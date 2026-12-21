@@ -1,4 +1,4 @@
-using Apps.VeevaVault.Handlers;
+using Apps.VeevaVault.Handlers.ObjectRecord;
 using Blackbird.Applications.Sdk.Common;
 using Blackbird.Applications.Sdk.Common.Dynamic;
 

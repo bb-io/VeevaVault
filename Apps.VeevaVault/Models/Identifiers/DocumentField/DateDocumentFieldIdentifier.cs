@@ -2,10 +2,10 @@ using Apps.VeevaVault.Handlers.DocumentField;
 using Blackbird.Applications.Sdk.Common;
 using Blackbird.Applications.Sdk.Common.Dynamic;
 
-namespace Apps.VeevaVault.Models.Identifiers;
+namespace Apps.VeevaVault.Models.Identifiers.DocumentField;
 
-public class BooleanDocumentFieldIdentifier
+public class DateDocumentFieldIdentifier
 {
-    [Display("Boolean document field name"), DataSource(typeof(BooleanDocumentFieldDataHandler))]
+    [Display("Date document field name"), DataSource(typeof(DateDocumentFieldDataHandler))]
     public string FieldName { get; set; } = string.Empty;
 }
