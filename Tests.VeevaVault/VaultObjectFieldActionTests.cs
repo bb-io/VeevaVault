@@ -1,0 +1,75 @@
+using Apps.VeevaVault.Actions;
+using Apps.VeevaVault.Models.Identifiers;
+using Apps.VeevaVault.Models.Identifiers.ObjectRecord;
+using Tests.VeevaVault.Base;
+
+namespace Tests.VeevaVault;
+
+[TestClass]
+public class VaultObjectFieldActionTests : TestBase
+{
+    private VaultObjectFieldActions Actions => new(InvocationContext);
+
+    [TestMethod]
+    public async Task GetTextFieldValue_ReturnsTextFieldValue()
+    {
+        // Arrange
+        var objectIdentifier = new VaultObjectIdentifier { VaultObjectName = "activity__v" };
+        var recordIdentifier = new VaultObjectRecordIdentifier { VaultObjectRecordId = "0AC000000006001" };
+        var fieldIdentifier = new TextVaultObjectFieldIdentifier { FieldName = "name__v" };
+
+        // Act
+        var result = await Actions.GetTextFieldValue(objectIdentifier, recordIdentifier, fieldIdentifier);
+
+        // Assert
+        PrintJsonResult(result);
+        Assert.IsNotNull(result.Value);
+    }
+    
+    [TestMethod]
+    public async Task GetPicklistFieldValue_ReturnsPicklistFieldValues()
+    {
+        // Arrange
+        var objectIdentifier = new VaultObjectIdentifier { VaultObjectName = "activity__v" };
+        var recordIdentifier = new VaultObjectRecordIdentifier { VaultObjectRecordId = "0AC000000006001" };
+        var fieldIdentifier = new PicklistVaultObjectFieldIdentifier { FieldName = "status__v" };
+
+        // Act
+        var result = await Actions.GetPicklistFieldValues(objectIdentifier, recordIdentifier, fieldIdentifier);
+
+        // Assert
+        PrintJsonResult(result);
+        Assert.IsNotNull(result.Values);
+    }
+    
+    [TestMethod]
+    public async Task GetBooleanFieldValue_ReturnsBooleanFieldValue()
+    {
+        // Arrange
+        var objectIdentifier = new VaultObjectIdentifier { VaultObjectName = "activity__v" };
+        var recordIdentifier = new VaultObjectRecordIdentifier { VaultObjectRecordId = "0AC000000006001" };
+        var fieldIdentifier = new BooleanVaultObjectFieldIdentifier { FieldName = "complete__v" };
+
+        // Act
+        var result = await Actions.GetBooleanFieldValue(objectIdentifier, recordIdentifier, fieldIdentifier);
+
+        // Assert
+        PrintJsonResult(result);
+        Assert.IsNotNull(result.Value);
+    }
+    
+    [TestMethod]
+    public async Task GetDateFieldValue_ReturnsDateFieldValue()
+    {
+        // Arrange
+        var objectIdentifier = new VaultObjectIdentifier { VaultObjectName = "activity__v" };
+        var recordIdentifier = new VaultObjectRecordIdentifier { VaultObjectRecordId = "0AC000000006001" };
+        var fieldIdentifier = new DateVaultObjectFieldIdentifier { FieldName = "created_date__v" };
+
+        // Act
+        var result = await Actions.GetDateFieldValue(objectIdentifier, recordIdentifier, fieldIdentifier);
+
+        // Assert
+        PrintJsonResult(result);
+    }
+}
