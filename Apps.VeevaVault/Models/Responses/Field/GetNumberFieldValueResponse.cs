@@ -1,3 +1,3 @@
-namespace Apps.VeevaVault.Models.Responses.DocumentField;
+namespace Apps.VeevaVault.Models.Responses.Field;
 
 public record GetNumberFieldValueResponse(decimal? Value);
