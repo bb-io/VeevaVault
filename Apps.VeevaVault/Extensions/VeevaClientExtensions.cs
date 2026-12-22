@@ -191,6 +191,22 @@ public static class VeevaClientExtensions
         return response.Data;
     }
     
+    // https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/update-object-records/
+    public static async Task<VaultObjectRecordEntity> UpdateObjectRecord(
+        this VeevaClient client,
+        string objectName,
+        string recordId,
+        Dictionary<string, object> fields)
+    {
+        var record = new Dictionary<string, object>(fields) { ["id"] = recordId };
+        var request = new VeevaRequest($"vobjects/{objectName}", Method.Put).AddJsonBody(new[] { record });
+        var response = await client.ExecuteBulkWithErrorHandling<UpsertObjectRecordResponse>(request);
+
+        string updatedId = response.FirstOrDefault()?.Id ??
+                           throw new PluginApplicationException("Vault did not return the updated record ID");
+        return await client.GetObjectRecord(objectName, updatedId);
+    }
+    
     public static async Task<List<long>> GetBinderDocumentIds(this VeevaClient client, string binderId)
     {
         var parsedBinderId = LongParser.Parse(binderId, "Binder ID");

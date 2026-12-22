@@ -1,6 +1,8 @@
 using Apps.VeevaVault.Actions;
 using Apps.VeevaVault.Models.Identifiers;
 using Apps.VeevaVault.Models.Identifiers.ObjectRecord;
+using Apps.VeevaVault.Models.Requests.VaultObjectField;
+using Blackbird.Applications.Sdk.Common.Files;
 using Tests.VeevaVault.Base;
 
 namespace Tests.VeevaVault;
@@ -77,13 +79,26 @@ public class VaultObjectFieldActionTests : TestBase
     public async Task DownloadObjectRecord_IsSuccess()
     {
         // Arrange
-        var objectIdentifier = new VaultObjectIdentifier { VaultObjectName = "activity__v" };
-        var recordIdentifier = new VaultObjectRecordIdentifier { VaultObjectRecordId = "0AC000000006001" };
+        var objectIdentifier = new VaultObjectIdentifier { VaultObjectName = "test__c" };
+        var recordIdentifier = new VaultObjectRecordIdentifier { VaultObjectRecordId = "VCV000000001001" };
 
         // Act
         var result = await Actions.DownloadObjectRecord(objectIdentifier, recordIdentifier);
         
         // Assert
         Console.WriteLine(result.File.Name);
+    }
+
+    [TestMethod]
+    public async Task UploadObjectRecord_IsSuccess()
+    {
+        // Arrange
+        var input = new UploadObjectRecordRequest
+        {
+            File = new FileReference { Name = "fields.html" }
+        };
+
+        // Act
+        await Actions.UploadObjectRecord(input);
     }
 }
