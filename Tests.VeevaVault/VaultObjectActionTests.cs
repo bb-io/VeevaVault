@@ -46,10 +46,15 @@ public class VaultObjectActionTests : TestBase
         // Arrange
         var actions = new VaultObjectActions(InvocationContext);
         var objectIdentifier = new VaultObjectIdentifier { VaultObjectName = "product__v" };
-        var createInput = new CreateObjectRecordRequest { Name = "test object record" };
+        var createInput = new CreateObjectRecordRequest { Name = "test object record2" };
+        var fieldsInput = new ObjectFieldsRequest
+        {
+            FieldNames =  ["description__v", "link__sys"],
+            FieldValues = ["this is my test description", "https://google.com"],
+        };
 
         // Act
-        var result = await actions.CreateObjectRecord(objectIdentifier, createInput);
+        var result = await actions.CreateObjectRecord(objectIdentifier, createInput, fieldsInput);
 
         // Assert
         Assert.IsNotNull(result);
@@ -61,12 +66,12 @@ public class VaultObjectActionTests : TestBase
     {
         // Arrange
         var actions = new VaultObjectActions(InvocationContext);
-        var objectIdentifier = new VaultObjectIdentifier { VaultObjectName = "product__v" };
-        var recordIdentifier = new VaultObjectRecordIdentifier { VaultObjectRecordId = "00P000000005001" };
-        var updateInput = new UpdateObjectRecordRequest
+        var objectIdentifier = new VaultObjectIdentifier { VaultObjectName = "test__c" };
+        var recordIdentifier = new VaultObjectRecordIdentifier { VaultObjectRecordId = "VCV000000001001" };
+        var updateInput = new ObjectFieldsRequest
         {
-            FieldName = "name__v",
-            FieldValue = "updated test product",
+            FieldNames =  ["name__v"],
+            FieldValues = ["updated test object"],
         };
 
         // Act

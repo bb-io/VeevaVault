@@ -1,5 +1,6 @@
 ﻿using Apps.VeevaVault.Handlers;
 using Apps.VeevaVault.Handlers.DocumentField;
+using Apps.VeevaVault.Handlers.ObjectRecord;
 using Apps.VeevaVault.Models.Identifiers;
 using Blackbird.Applications.Sdk.Common.Dynamic;
 using Tests.VeevaVault.Base;
@@ -44,6 +45,81 @@ public class HandlerTests : TestBase
         // Arrange
         var objectIdentifier = new VaultObjectIdentifier { VaultObjectName = "activity__v" };
         var handler = new VaultObjectFieldDataHandler(InvocationContext, objectIdentifier);
+
+        // Act
+        var result = await handler.GetDataAsync(new DataSourceContext { SearchString = "" }, CancellationToken.None);
+
+        // Assert
+        PrintDataHandlerResult(result);
+        Assert.IsNotNull(result);
+    }
+    
+    [TestMethod]
+    public async Task BooleanVaultObjectFieldDataHandler_ReturnsBooleanFields()
+    {
+        // Arrange
+        var objectIdentifier = new VaultObjectIdentifier { VaultObjectName = "activity__v" };
+        var handler = new BooleanVaultObjectFieldDataHandler(InvocationContext, objectIdentifier);
+
+        // Act
+        var result = await handler.GetDataAsync(new DataSourceContext { SearchString = "" }, CancellationToken.None);
+
+        // Assert
+        PrintDataHandlerResult(result);
+        Assert.IsNotNull(result);
+    }
+    
+    [TestMethod]
+    public async Task DateVaultObjectFieldDataHandler_ReturnsDateFields()
+    {
+        // Arrange
+        var objectIdentifier = new VaultObjectIdentifier { VaultObjectName = "activity__v" };
+        var handler = new DateVaultObjectFieldDataHandler(InvocationContext, objectIdentifier);
+
+        // Act
+        var result = await handler.GetDataAsync(new DataSourceContext { SearchString = "" }, CancellationToken.None);
+
+        // Assert
+        PrintDataHandlerResult(result);
+        Assert.IsNotNull(result);
+    }
+    
+    [TestMethod]
+    public async Task NumberVaultObjectFieldDataHandler_ReturnsNumberFields()
+    {
+        // Arrange
+        var objectIdentifier = new VaultObjectIdentifier { VaultObjectName = "activity__v" };
+        var handler = new NumberVaultObjectFieldDataHandler(InvocationContext, objectIdentifier);
+
+        // Act
+        var result = await handler.GetDataAsync(new DataSourceContext { SearchString = "" }, CancellationToken.None);
+
+        // Assert
+        PrintDataHandlerResult(result);
+        Assert.IsNotNull(result);
+    }
+    
+    [TestMethod]
+    public async Task PicklistVaultObjectFieldDataHandler_ReturnsPicklistFields()
+    {
+        // Arrange
+        var objectIdentifier = new VaultObjectIdentifier { VaultObjectName = "activity__v" };
+        var handler = new PicklistVaultObjectFieldDataHandler(InvocationContext, objectIdentifier);
+
+        // Act
+        var result = await handler.GetDataAsync(new DataSourceContext { SearchString = "" }, CancellationToken.None);
+
+        // Assert
+        PrintDataHandlerResult(result);
+        Assert.IsNotNull(result);
+    }
+    
+    [TestMethod]
+    public async Task TextVaultObjectFieldDataHandler_ReturnsTextFields()
+    {
+        // Arrange
+        var objectIdentifier = new VaultObjectIdentifier { VaultObjectName = "activity__v" };
+        var handler = new TextVaultObjectFieldDataHandler(InvocationContext, objectIdentifier);
 
         // Act
         var result = await handler.GetDataAsync(new DataSourceContext { SearchString = "" }, CancellationToken.None);
@@ -110,7 +186,7 @@ public class HandlerTests : TestBase
     }
     
     [TestMethod]
-    public async Task UpdateDocumentFieldDataHandler_ReturnsAllEditableFields()
+    public async Task UpdateDocumentFieldDataHandler_ReturnsEditableFields()
     {
         // Arrange
         var documentIdentifier = new DocumentIdentifier { DocumentId = "2504" };
@@ -125,7 +201,7 @@ public class HandlerTests : TestBase
     }
     
     [TestMethod]
-    public async Task TextDocumentFieldDataHandler_ReturnsAllStringFields()
+    public async Task TextDocumentFieldDataHandler_ReturnsStringFields()
     {
         // Arrange
         var documentIdentifier = new DocumentIdentifier { DocumentId = "2504" };
@@ -140,7 +216,7 @@ public class HandlerTests : TestBase
     }
     
     [TestMethod]
-    public async Task NumberDocumentFieldDataHandler_ReturnsAllNumberFields()
+    public async Task NumberDocumentFieldDataHandler_ReturnsNumberFields()
     {
         // Arrange
         var documentIdentifier = new DocumentIdentifier { DocumentId = "2504" };
@@ -155,7 +231,7 @@ public class HandlerTests : TestBase
     }
     
     [TestMethod]
-    public async Task BooleanDocumentFieldDataHandler_ReturnsAllBooleanFields()
+    public async Task BooleanDocumentFieldDataHandler_ReturnsBooleanFields()
     {
         // Arrange
         var documentIdentifier = new DocumentIdentifier { DocumentId = "2504" };
@@ -170,7 +246,7 @@ public class HandlerTests : TestBase
     }
 
     [TestMethod]
-    public async Task DateDocumentFieldDataHandler_ReturnsAllDateFields()
+    public async Task DateDocumentFieldDataHandler_ReturnsDateFields()
     {
         // Arrange
         var documentIdentifier = new DocumentIdentifier { DocumentId = "2504" };
@@ -185,7 +261,7 @@ public class HandlerTests : TestBase
     }
 
     [TestMethod]
-    public async Task PicklistDocumentFieldDataHandler_ReturnsAllPicklistFields()
+    public async Task PicklistDocumentFieldDataHandler_ReturnsPicklistFields()
     {
         // Arrange
         var documentIdentifier = new DocumentIdentifier { DocumentId = "2504" };
