@@ -9,6 +9,7 @@ using Apps.VeevaVault.Models.Entities.Job;
 using Apps.VeevaVault.Models.Entities.VaultObject;
 using Apps.VeevaVault.Models.Entities.Workflow;
 using Apps.VeevaVault.Models.Responses.Document.Api;
+using Apps.VeevaVault.Models.Responses.VaultObject.Api;
 using Apps.VeevaVault.Models.Utility.Wrapper;
 using Blackbird.Applications.Sdk.Common.Exceptions;
 using Blackbird.Applications.Sdk.Common.Files;
@@ -21,6 +22,13 @@ namespace Apps.VeevaVault.Extensions;
 
 public static class VeevaClientExtensions
 {
+    // https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/retrieve-object-metadata/
+    public static Task<RetrieveObjectMetadataResponse> GetObjectMetadata(this VeevaClient client, string objectName)
+    {
+        var request = new VeevaRequest($"metadata/vobjects/{objectName}");
+        return client.ExecuteWithErrorHandling<RetrieveObjectMetadataResponse>(request);
+    }
+    
     public static async Task<JToken?> GetDocumentFieldValue(this VeevaClient client, string documentId, string fieldName)
     {
         var request = new VeevaRequest($"objects/documents/{documentId}");

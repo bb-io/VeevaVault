@@ -8,7 +8,7 @@ namespace Tests.VeevaVault;
 [TestClass]
 public class VaultObjectFieldActionTests : TestBase
 {
-    private VaultObjectFieldActions Actions => new(InvocationContext);
+    private VaultObjectFieldActions Actions => new(InvocationContext, FileManager);
 
     [TestMethod]
     public async Task GetTextFieldValue_ReturnsTextFieldValue()
@@ -71,5 +71,19 @@ public class VaultObjectFieldActionTests : TestBase
 
         // Assert
         PrintJsonResult(result);
+    }
+
+    [TestMethod]
+    public async Task DownloadObjectRecord_IsSuccess()
+    {
+        // Arrange
+        var objectIdentifier = new VaultObjectIdentifier { VaultObjectName = "activity__v" };
+        var recordIdentifier = new VaultObjectRecordIdentifier { VaultObjectRecordId = "0AC000000006001" };
+
+        // Act
+        var result = await Actions.DownloadObjectRecord(objectIdentifier, recordIdentifier);
+        
+        // Assert
+        Console.WriteLine(result.File.Name);
     }
 }

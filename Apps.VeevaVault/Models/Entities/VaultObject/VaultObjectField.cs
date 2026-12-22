@@ -1,3 +1,4 @@
+using Apps.VeevaVault.Constants;
 using Newtonsoft.Json;
 
 namespace Apps.VeevaVault.Models.Entities.VaultObject;
@@ -20,4 +21,8 @@ public class VaultObjectField
     public List<string> Status { get; set; } = [];
 
     public bool IsActive => Status.Count == 0 || Status.Contains("active__v");
+
+    public bool IsTranslatable => VaultObjectFieldTypes.Text.Contains(Type, StringComparer.OrdinalIgnoreCase);
+    
+    public bool IsRichText => Type.Equals(VaultObjectFieldTypes.RichText, StringComparison.OrdinalIgnoreCase);
 }
