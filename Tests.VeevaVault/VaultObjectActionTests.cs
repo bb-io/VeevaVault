@@ -66,12 +66,12 @@ public class VaultObjectActionTests : TestBase
     {
         // Arrange
         var actions = new VaultObjectActions(InvocationContext);
-        var objectIdentifier = new VaultObjectIdentifier { VaultObjectName = "product__v" };
-        var recordIdentifier = new VaultObjectRecordIdentifier { VaultObjectRecordId = "00P000000005001" };
+        var objectIdentifier = new VaultObjectIdentifier { VaultObjectName = "test__c" };
+        var recordIdentifier = new VaultObjectRecordIdentifier { VaultObjectRecordId = "VCV000000001001" };
         var updateInput = new ObjectFieldsRequest
         {
             FieldNames =  ["name__v"],
-            FieldValues = ["updated test product"],
+            FieldValues = ["updated test object"],
         };
 
         // Act

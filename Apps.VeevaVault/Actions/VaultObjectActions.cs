@@ -70,15 +70,11 @@ public class VaultObjectActions(InvocationContext invocationContext) : VeevaVaul
         [ActionParameter] ObjectFieldsRequest fieldsInput)
     {
         var record = fieldsInput.ToRecordBody();
-        record["id"] = recordIdentifier.VaultObjectRecordId;
+        var updatedEntity = await Client.UpdateObjectRecord(
+            objectIdentifier.VaultObjectName,
+            recordIdentifier.VaultObjectRecordId,
+            record);
         
-        string endpoint = $"vobjects/{objectIdentifier.VaultObjectName}";
-        var request = new VeevaRequest(endpoint, Method.Put).AddJsonBody(new[] { record });
-        var response = await Client.ExecuteBulkWithErrorHandling<UpsertObjectRecordResponse>(request);
-
-        string updatedEntityId = response.FirstOrDefault()?.Id ?? 
-                                 throw new PluginApplicationException("Vault did not return the updated record ID");
-        var updatedEntity = await Client.GetObjectRecord(objectIdentifier.VaultObjectName, updatedEntityId);
         return new(updatedEntity);
     }
 }
