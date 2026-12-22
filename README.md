@@ -48,7 +48,7 @@ as you will need it to create a new connection.
 - **Search object records** Search object records with a specific criteria
 - **Get object record** Get details for a specific object record
 - **Create object record** Create a new object record
-- **Update object record** Update an editable field value for a specific object record
+- **Update object record** Update a field value for a specific object record
 
 ### Workflow tasks
 
@@ -65,6 +65,15 @@ as you will need it to create a new connection.
 - **Get document date field value** Get a value of a date field for a specific document
 - **Get document picklist field values** Get selected values of a picklist field for a specific document
 
+### Vault object fields
+
+- **Get object record text field value** Get a value of a text field for a specific object record
+- **Get object record number field value** Get a value of a number field for a specific object record
+- **Get object record boolean field value** Get a value of a boolean field for a specific object record
+- **Get object record date field value** Get a value of a date field for a specific object record
+- **Get object record picklist field values** Get selected values of a picklist field for a specific object record
+- **Download object record** Download editable and translatable fields of a specific object record
+- **Upload object record** Update text fields of an object record from a file
 
 ## Events
 

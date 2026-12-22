@@ -63,7 +63,7 @@ public class VaultObjectActions(InvocationContext invocationContext) : VeevaVaul
     }
 
     // https://general.veevavault.dev/vault-api/api-reference/26.2/vault-objects/update-object-records/
-    [Action("Update object record", Description = "Update an editable field value for a specific object record")]
+    [Action("Update object record", Description = "Update a field value for a specific object record")]
     public async Task<VaultObjectRecordResponse> UpdateObjectRecord(
         [ActionParameter] VaultObjectIdentifier objectIdentifier,
         [ActionParameter] VaultObjectRecordIdentifier recordIdentifier,
